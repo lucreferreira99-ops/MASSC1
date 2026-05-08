@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ACA | Relevamientos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-card">
+        <img src="logo-aca.png" alt="ACA" class="logo" />
+        <div>
+          <p class="eyebrow">Seguridad operacional</p>
+          <h1>Relevamientos ACA</h1>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <div class="hero">
+          <p class="eyebrow orange">Índice</p>
+          <h2>Gestión de relevamientos</h2>
+          <p class="hero-text">Seleccioná el módulo que querés utilizar.</p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-title">
+            <span class="module-icon">RC</span>
+            <div>
+              <h3>Riesgos críticos</h3>
+              <p>Checklist, relevamientos, informes y evidencia.</p>
+            </div>
+          </div>
+
+          <div class="module-actions">
+            <button class="action-btn primary" data-go="form">Formulario</button>
+            <button class="action-btn secondary" data-go="dashboards">Relevamientos</button>
+            <button class="action-btn secondary" data-go="reports">Informes</button>
+          </div>
+        </div>
+
+        <div class="module-card muted">
+          <div class="module-title">
+            <span class="module-icon">AC</span>
+            <div>
+              <h3>Accidentes</h3>
+              <p>Sección prevista para próximas etapas.</p>
+            </div>
+          </div>
+          <button class="action-btn disabled" type="button">Próximamente</button>
+        </div>
+      </section>
+
+      <section id="screen-form" class="screen">
+        <div class="page-title">
+          <button class="back-btn" data-go="home" aria-label="Volver">←</button>
+          <div>
+            <p class="eyebrow orange">Riesgos críticos</p>
+            <h2>Nuevo relevamiento</h2>
+          </div>
+        </div>
+
+        <div id="loadStatus" class="notice neutral">Cargando datos desde Google Sheets...</div>
+
+        <form id="surveyForm" class="form-card" autocomplete="off">
+          <label for="cdcSearch">Lugar / CDC</label>
+          <div class="search-select">
+            <input id="cdcSearch" type="text" placeholder="Buscar CDC..." />
+            <select id="cdcSelect" size="5" aria-label="Lista CDC"></select>
+          </div>
+
+          <label for="fecha">Fecha</label>
+          <input id="fecha" type="text" readonly />
+
+          <label for="auditor">Auditor</label>
+          <input id="auditor" type="text" placeholder="Nombre y apellido" />
+
+          <label>Unidad de negocio</label>
+          <div class="segmented">
+            <button type="button" class="unit-btn active" data-unit="Acopio">Acopio</button>
+            <button type="button" class="unit-btn" data-unit="Insumos">Insumos</button>
+          </div>
+        </form>
+
+        <div id="questionSummary" class="summary-bar">
+          <div><strong id="counterOk">0 / 0</strong><span id="counterText">0% · 0 NO</span></div>
+          <button id="submitBtn" class="submit-btn" type="button">Enviar</button>
+        </div>
+
+        <section id="questions" class="questions"></section>
+      </section>
+
+      <section id="screen-dashboards" class="screen">
+        <div class="page-title">
+          <button class="back-btn" data-go="home" aria-label="Volver">←</button>
+          <div>
+            <p class="eyebrow orange">Riesgos críticos</p>
+            <h2>Relevamientos</h2>
+          </div>
+        </div>
+        <div class="empty-state">
+          <h3>Tableros</h3>
+          <p>En esta sección vamos a vincular Power BI o Looker Studio en la próxima etapa.</p>
+        </div>
+      </section>
+
+      <section id="screen-reports" class="screen">
+        <div class="page-title">
+          <button class="back-btn" data-go="home" aria-label="Volver">←</button>
+          <div>
+            <p class="eyebrow orange">Riesgos críticos</p>
+            <h2>Informes</h2>
+          </div>
+        </div>
+        <div class="empty-state">
+          <h3>PDF Relevamientos</h3>
+          <p>Acceso directo a la carpeta donde se guardan los informes generados.</p>
+          <a id="reportsLink" class="link-button" target="_blank" rel="noopener">Abrir carpeta</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <iframe id="submitFrame" name="submitFrame" class="hidden-frame"></iframe>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
